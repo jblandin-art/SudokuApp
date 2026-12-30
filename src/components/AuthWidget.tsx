@@ -5,6 +5,7 @@ import type { Session } from "@supabase/supabase-js";
 import { supabase } from "@/lib/supabaseClient";
 
 interface AuthWidgetProps {
+  boardLoading: boolean;
   puzzlesSolved: number | null;
   setPuzzlesSolved: Dispatch<SetStateAction<number | null>>;
 }
@@ -15,7 +16,7 @@ type LeaderboardEntry = {
   puzzles_solved: number | null;
 };
 
-export default function AuthWidget({ puzzlesSolved: puzzlesSolvedProp, setPuzzlesSolved: setPuzzlesSolvedProp }: AuthWidgetProps) {
+export default function AuthWidget({ boardLoading, puzzlesSolved: puzzlesSolvedProp, setPuzzlesSolved: setPuzzlesSolvedProp }: AuthWidgetProps) {
   const [session, setSession] = useState<Session | null>(null);
   const [localPuzzlesSolved, setLocalPuzzlesSolved] = useState<number | null>(null);
   const [leaderboard, setLeaderboard] = useState<LeaderboardEntry[]>([]);
@@ -215,6 +216,8 @@ export default function AuthWidget({ puzzlesSolved: puzzlesSolvedProp, setPuzzle
 
   // Logged out, form collapsed: single Log In button
   if (!showForm) {
+    if (boardLoading) return null;
+
     return (
       <div className="flex justify-center mt-5">
         <button

@@ -473,7 +473,7 @@ export default function UserSudokuBoard({ emptyCells = 45, seed, onLoadComplete,
         </div>
       ) : null}
       <div className="mt-10 mb-15">
-        <AuthWidget puzzlesSolved={puzzlesSolved} setPuzzlesSolved={setPuzzlesSolved} />
+        <AuthWidget boardLoading={boardLoading} puzzlesSolved={puzzlesSolved} setPuzzlesSolved={setPuzzlesSolved} />
       </div>
       {!initialLoading ? (
         <section id="instructions" className="my-12">
