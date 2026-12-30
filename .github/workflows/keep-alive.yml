@@ -5,11 +5,23 @@ on:
     - cron: "0 12 * * *"
   workflow_dispatch:
 
+permissions:
+  actions: write
+
 jobs:
   ping:
     runs-on: ubuntu-latest
     environment: SUPABASE
     steps:
+      - name: Re-enable this workflow
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          workflow="${GITHUB_WORKFLOW_REF%%@*}"
+          workflow="${workflow#${GITHUB_REPOSITORY}/.github/workflows/}"
+          gh api --method PUT "repos/${GITHUB_REPOSITORY}/actions/workflows/${workflow}/enable"
+
       - name: Read keep-alive row
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
